@@ -1,0 +1,162 @@
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body{
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f5f3ef;
+  color:#111;
+}
+
+/* Sidebar izquierda */
+.sidebar{
+  position:fixed;
+  top:0; left:0;
+  width:230px;
+  height:100vh;
+  padding:40px 20px;
+  background:#f5f3ef;
+}
+
+.nombre{
+  margin:0;
+  font-size:30px;
+  font-weight:bold;
+  line-height:1.1;
+}
+
+.nav{
+  margin-top:25px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.nav a{
+  text-decoration:none;
+  color:#111;
+  font-size:14px;
+}
+
+.nav a:hover{ text-decoration:underline; }
+
+/* Contenido */
+.contenido{
+  margin-left:230px;
+  padding:40px 30px;
+}
+
+.seccion{
+  margin-bottom:70px;
+}
+
+.titulo{
+  font-size:18px;
+  font-weight:bold;
+  margin:0 0 18px 0;
+}
+
+.texto{
+  font-size:14px;
+  color:#333;
+  margin:10px 0 0 0;
+  line-height:1.5;
+}
+
+/* ===== INICIO: texto a la izquierda + foto a la derecha ===== */
+.inicio-grid{
+  display:flex;
+  gap:25px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+
+.inicio-texto{
+  max-width:620px;
+}
+
+.foto-perfil{
+  width:170px;          /* más pequeña */
+  max-width:100%;
+  border-radius:14px;
+  display:block;
+  border: 1px solid rgba(0,0,0,0.15);
+}
+
+
+/* ===== Proyectos en columna, sin cuadros ===== */
+.lista-proyectos{
+  max-width:950px;
+  display:flex;
+  flex-direction:column;
+  gap:30px;
+}
+
+.item{
+  padding:0;              /* sin caja */
+  border:0;               /* sin borde */
+  background: transparent;/* sin blanco */
+}
+
+.galeria{
+  margin-top:12px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:flex-start;
+}
+
+/* IMPORTANTE: no deformar imágenes */
+.galeria img{
+  width:320px;       /* tamaño uniforme */
+  max-width:100%;
+  height:auto;       /* NO deformar */
+  display:block;
+  border-radius:12px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: transparent;
+}
+
+/* Si alguna es muy alta, la limitamos sin deformar */
+.galeria img.alta{
+  max-height:420px;
+  width:auto;
+}
+
+/* Botón subir */
+.btn-arriba{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  border:0;
+  padding:10px 12px;
+  border-radius:10px;
+  cursor:pointer;
+  background:#111;
+  color:white;
+  display:none;
+}
+
+.btn-arriba:hover{ opacity:0.9; }
+
+/* Responsive */
+@media (max-width:650px){
+  .sidebar{
+    position:static;
+    width:auto;
+    height:auto;
+    padding:20px;
+    border-bottom:1px solid rgba(0,0,0,0.15);
+  }
+
+  .contenido{
+    margin-left:0;
+    padding:20px;
+  }
+
+  .inicio-grid{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
